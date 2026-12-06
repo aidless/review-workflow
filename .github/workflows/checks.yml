@@ -8,6 +8,7 @@ concurrency:
 
 jobs:
   doctor:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -19,6 +20,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python scripts/run_review.py --doctor
   selftest:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     strategy:
       matrix:
